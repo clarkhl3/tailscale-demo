@@ -89,6 +89,9 @@ Then, from a mobile device, you should be able to POST to the API-Server over 44
 After refreshing the webpage, you should then see the updated API POST:
 <img width="812" height="260" alt="image" src="https://github.com/user-attachments/assets/7ac8c045-dfe3-4501-aaa1-d106645c0511" />
 
+If you attempt to reach the web server directly from the mobile device, you should receive an error:
+
+
 ## Assumptions
 This project assumes basic knowledge of AWS, TailScale, and API calls.
 
@@ -103,8 +106,7 @@ do with TailScale...
 
 ## What I would do differently with more time
 If I had more time, there are definitely some improvements that could be made around what the web interface looks like. This could definitely be fleshed out more to create a better looking demonstration of
-the platform. I also would work to get the actual user who made the API post to show up instead of the default setting. I did not have a lot of time to work on this project due to work travel, but I am certain
-there are other TailScale features that I could have leveraged to make this more secure (such as more restrictive RBAC).
+the platform. I also would work to get the actual user who made the API post to show up instead of the default setting. I did not have a lot of time to work on this project due to work travel, but I am certain there are other TailScale features that I could have leveraged to make this more secure (such as more restrictive RBAC). There is also a slight gap that I would fix where the laptops can technically POST as well, but that isn't very clear. To fix this, I would either separate out the process that is both listening for the API post and serving the webpage or I would work around the loopback address to say that if it originates from the loopback, it isn't allowed to publish (server proxied requests, from my understanding, originate from 127.0.0.1).
 
 ## AI Assistance
 Due to my lack of time caused by work travel (and because AI is great at making something quickly like an example API service and web server), I leverage AI for the creation of the python scripts. Aside from this,
