@@ -1,0 +1,53 @@
+#cloud-config
+packages: [python3-venv, python3-pip, curl, jq]
+
+write_files:
+  - path: /opt/web/main.py
+    encoding: b64
+    permissions: "0644"
+    content: ${app_b64}
+  - path: /etc/systemd/system/web.service
+    encoding: b64
+    permissions: "0644"
+    content: ${unit_b64}
+
+runcmd:
+  # Challenge
+  - |
+    set -eux
+    cat > /etc/apt/apt.conf.d/80-timeouts <<'CONF'
+    Acquire::Retries "1";
+    Acquire::http::Timeout "15";
+    CONF
+    mkdir -p /etc/apt/sources.list.d.disabled
+    mv /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d.disabled/ 2>/dev/null || true
+    : > /etc/apt/sources.list
+    cat > /etc/apt/sources.list.d/ubuntu.sources <<'SOURCES'
+    Types: deb
+    URIs: http://ports.ubuntu.com/ubuntu-ports/
+    Suites: noble noble-updates noble-security
+    Components: main universe
+    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+    SOURCES
+    timeout 300 apt-get update
+
+  # Install TailScale
+  - timeout 300 bash -c 'curl -fsSL https://tailscale.com/install.sh | sh'
+  - tailscale up --auth-key='${authkey}' --advertise-tags=tag:web-server --ssh --hostname=${hostname}
+  - timeout 120 bash -c 'until tailscale ip -4 >/dev/null 2>&1; do sleep 2; done'
+
+  - |
+    set -eux
+    DEBIAN_FRONTEND=noninteractive timeout 600 apt-get install -y python3-venv python3-pip
+    dpkg -s python3-venv >/dev/null
+    python3 -m venv /opt/web/venv
+    /opt/web/venv/bin/python -m pip install --upgrade pip
+    /opt/web/venv/bin/python -m pip install --no-cache-dir fastapi uvicorn
+    test -x /opt/web/venv/bin/uvicorn
+
+  - systemctl daemon-reload
+  - systemctl enable --now web.service
+  - timeout 60 bash -c 'until curl -sf http://127.0.0.1:8080/healthz >/dev/null; do sleep 2; done'
+  - tailscale serve --bg --https=443 http://127.0.0.1:8080
+
+final_message: "cloud-init finished after $UPTIME seconds"

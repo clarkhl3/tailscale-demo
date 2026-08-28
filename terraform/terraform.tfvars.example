@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and fill in.
+
+tailnet            = "your-tailnet-name"
+tailnet_dns_suffix = "tailXXXXXX.ts.net"
+
+# Supply OAuth credentials via environment variables rather than this file:
+#   export TF_VAR_tailscale_oauth_client_id='...'
+#   export TF_VAR_tailscale_oauth_client_secret='...'
