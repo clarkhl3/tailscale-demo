@@ -14,12 +14,12 @@ locals {
   api_hostname    = "tf-api-server"
   web_hostname    = "tf-web-server"
   web_publish_url = "http://${local.web_hostname}.${var.tailnet_dns_suffix}:8080/publish"
-// Commenting out because it was mainly used for the checks below  
-// api_template = file("${path.module}/templates/api-cloud-init.yaml")
-  // web_template = file("${path.module}/templates/web-cloud-init.yaml")
+  // Commenting out because it is mainly used for the checks below
+  //api_template = file("${path.module}/templates/api-cloud-init.yaml")
+  //web_template = file("${path.module}/templates/web-cloud-init.yaml")
 }
 
-/* Commenting out because it was mainly used for checks.
+/* Commenting out because it isn't really needed anymore
 check "template_tiers" {
   assert {
     condition     = !strcontains(local.api_template, "/opt/web")
