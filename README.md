@@ -90,6 +90,7 @@ After refreshing the webpage, you should then see the updated API POST:
 <img width="812" height="260" alt="image" src="https://github.com/user-attachments/assets/7ac8c045-dfe3-4501-aaa1-d106645c0511" />
 
 If you attempt to reach the web server directly from the mobile device, you should receive an error:
+<img width="383" height="795" alt="image" src="https://github.com/user-attachments/assets/e20d2c67-59bf-4b29-9516-9559bbddd2a8" />
 
 
 ## Assumptions
