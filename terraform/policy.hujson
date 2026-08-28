@@ -22,7 +22,7 @@
 		{
 			"src": ["tag:Management"],
 			"dst": ["tag:Web-Server"],
-			"ip":  ["443", "8080"],
+			"ip":  ["443"],
 		},
 		// Allows API Server to post to web server
 		{
